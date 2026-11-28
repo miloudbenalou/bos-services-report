@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Completed Services &amp; Time Report – BOS 2026</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f3f5f9;color:#1b2430;line-height:1.45}
+header{background:linear-gradient(120deg,#0e2a4d,#1d6fd1);color:#fff;padding:24px 32px 0}header h1{margin:0 0 4px;font-size:25px}header p{margin:0;opacity:.85}
+.top{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0}.top div{background:rgba(255,255,255,.14);border-radius:10px;padding:10px 18px}.top b{display:block;font-size:27px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{border:0;background:rgba(255,255,255,.16);color:#fff;font:600 14px "Segoe UI",Arial;padding:9px 15px;border-radius:8px 8px 0 0;cursor:pointer}.tabs button.on{background:#f3f5f9;color:#0e2a4d}.tabs button.off{opacity:.45}.tabs button.tot{margin-left:auto;background:#f2b705;color:#222}.tabs button.tot.on{background:#f3f5f9}
+main{max-width:1050px;margin:0 auto;padding:22px 16px 40px}h2{margin:0;font-size:18px}
+.panel,.card{background:#fff;border-radius:12px;padding:18px 20px;margin-bottom:18px;box-shadow:0 1px 4px rgba(20,40,80,.12)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px;background:rgba(255,255,255,.7)}th{text-align:left;padding:7px 8px;border-bottom:2px solid #c9d1de;font-size:13px}th:not(:first-child){text-align:right}td{padding:7px 8px;border-bottom:1px solid #e1e6ee}.r{text-align:right;white-space:nowrap}
+.sum td{font-weight:700;background:rgba(0,0,0,.06)}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+.bar{background:#e6eaf1;border-radius:6px;height:14px;min-width:100px}.bar div{height:14px;border-radius:6px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.big{font-size:34px;font-weight:700;text-align:right}.big small{display:block;font-size:13px;font-weight:400;color:#556}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.chip{background:#fff;border:2px solid;border-radius:10px;padding:6px 14px;text-align:center;min-width:90px}.chip b{display:block;font-size:13px}.chip span{font-size:20px;font-weight:700}
+.note{border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}.amber{background:#ffe9b0;border-left:5px solid #c27a00}.red{background:#ffd3d9;border-left:5px solid #c8283d}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}.kpis div{background:#fff;border-radius:8px;padding:8px 16px;font-size:13px}.kpis b{display:block;font-size:26px;color:#c8283d}
+.sm{font-size:14px;margin:10px 0}.mins{margin-top:12px;background:#fff;border-left:6px solid;border-radius:8px;padding:10px 14px;font-size:15px}.mins b{font-size:20px}
+.foot{font-size:13.5px;color:#334}.foot li{margin:4px 0}.empty{text-align:center;padding:50px 20px;font-size:17px;color:#556}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-bottom:18px}.cc{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 1px 4px rgba(20,40,80,.12);break-inside:avoid}.cc h3{margin:0 0 2px;font-size:16px}.cc p{margin:0 0 6px;font-size:12.5px;color:#667}.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:6px}.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}.dn{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.dn svg{width:190px;flex:none}.dl{font-size:13.5px}.dl div{margin:6px 0}.wide{grid-column:1/-1}
+@media print{body{background:#fff}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tabs{display:none}.card,.panel{break-inside:avoid;box-shadow:none;border:1px solid #ccd}}
+</style></head><body>
+<header><h1>Completed Services &amp; Time Report</h1><p>Pacific Aviation · SAS Boston · American Airlines · 2026</p><div class="top" id="top"></div><div class="tabs" id="tabs"></div></header>
+<main id="main"></main>
+<script>
+const CFG={ownSup:10};
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+const FULL={Jan:"January",Feb:"February",Mar:"March",Apr:"April",May:"May",Jun:"June",Jul:"July",Aug:"August",Sep:"September",Oct:"October",Nov:"November"};
+const DATA={"Jan": {"g1": [6645, 6257, 98823], "g2": [109, 81, 177, 7323], "cnx": [170, 70, 163, 2390, 1685, 5861], "g4": [174, 173, 1355], "g5": [25, 13, 5, 42, 709], "q": [0, 94]}, "Feb": {"g1": [5450, 5208, 82738], "g2": [89, 67, 154, 7170], "cnx": [140, 45, 60, 1490, 917, 1838], "g4": [97, 97, 863], "g5": [18, 8, 2, 27, 551], "q": [0, 108]}, "Mar": {"g1": [6899, 6672, 104848], "g2": [118, 65, 178, 8286], "cnx": [171, 19, 47, 2169, 372, 1497], "g4": [113, 113, 872], "g5": [14, 11, 5, 28, 591], "q": [0, 83]}};
+const fm=n=>n.toLocaleString("en-US"),hh=m=>(m/60).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1})+" h";
+const add=(a,b)=>a.map((v,i)=>v+b[i]);
+function sumM(list){const z={g1:[0,0,0],g2:[0,0,0,0],cnx:[0,0,0,0,0,0],g4:[0,0,0],g5:[0,0,0,0,0],q:[0,0]};list.forEach(m=>{for(const k in z)z[k]=add(z[k],DATA[m][k])});return z}
+function calc(d){const n1=d.g1[0],n2=d.g2[0]+d.g2[1],n4=d.g4[0],n5=d.g5[0]+d.g5[1]+d.g5[2],nc=d.cnx[0]+d.cnx[1]+d.cnx[2];
+const m1=d.g1[2],m2=d.g2[3],m3=d.cnx[3]+d.cnx[4]+d.cnx[5],m4=d.g4[2],m5=d.g5[4]+n5*CFG.ownSup;
+return{n1,n2,n4,n5,nc,N:n1+n2+n4+n5,m1,m2,m3,m4,m5,T:m1+m2+m3+m4+m5}}
+const av=(m,n)=>n?(m/n).toFixed(1):"0.0";
+const pc=(n,N)=>N?(n/N*100).toFixed(1)+"%":"0.0%";
+const chip=(l,v,c)=>`<div class="chip" style="border-color:${c}"><b>${l}</b><span>${fm(v)}</span></div>`;
+const card=(col,bg,t,n,sub,body,m,x)=>`<section class="card" style="border-top:6px solid ${col};background:${bg}"><div class="ch"><h2 style="color:${col}">${t}</h2><div class="big" style="color:${col}">${fm(n)}<small>${sub}</small></div></div>${body}<div class="mins" style="border-color:${col}"><b>${fm(m)} min</b> (${hh(m)}) person-min</div></section>`;
+function view(d,label){const c=calc(d),N=c.N,T=c.T;
+const rows=[["#1d6fd1","Group 1 · Wheelchair, Meet &amp; Assist, Deaf, DPNA, Preboard, Blind",fm(c.n1),c.m1],["#c8283d","Group 2 · Aisle chair",fm(c.n2),c.m2],["#0f8a7a","Group 3 · Connections (already inside the other groups)",fm(c.nc)+" *",c.m3],["#7a46c4","Group 4 · UMNR",fm(c.n4),c.m4],["#c27a00","Group 5 · Own-wheelchair services",fm(c.n5),c.m5]];
+const sr=rows.map(r=>`<tr><td><span class="dot" style="background:${r[0]}"></span>${r[1]}</td><td class="r">${r[2]}</td><td class="r"><b>${fm(r[3])}</b></td><td class="r">${hh(r[3])}</td><td class="r">${pc(r[3],T)}</td><td><div class="bar"><div style="width:${T?r[3]/T*100:0}%;background:${r[0]}"></div></div></td></tr>`).join("");
+let h=`<div class="panel"><h2>Resume: ${label}, time spent by everybody</h2><table><thead><tr><th>Group</th><th>Services</th><th>Person-min</th><th>Hours</th><th>% of time</th><th>Share</th></tr></thead><tbody>${sr}<tr class="sum"><td>Total</td><td class="r">${fm(N)}</td><td class="r">${fm(T)}</td><td class="r">${hh(T)}</td><td class="r">100%</td><td></td></tr></tbody></table><p class="sm">* Connections are already inside the services of the other groups, so total services = Groups 1 + 2 + 4 + 5. Their minutes are counted once, in Group 3.</p></div>`;
+h+=card("#1d6fd1","#e8f1fc","Group 1 · Wheelchair, Meet &amp; Assist, Deaf, DPNA, Preboard, Blind",c.n1,pc(c.n1,N)+" of total · includes its connections",`<p class="sm">No-connection services: <b>${fm(d.g1[1])}</b> · real durations, average <b>${av(d.g1[2],d.g1[1])} min</b> each. Its connections are timed in Group 3.</p>`,c.m1);
+h+=card("#c8283d","#fde8eb","Group 2 · Aisle chair",c.n2,pc(c.n2,N)+" of total",`<div class="chips">${chip("WCHC",d.g2[0],"#c8283d")}${chip("PREBRDAC",d.g2[1],"#c8283d")}</div><div class="kpis"><div><b>${fm(c.n2*2)}</b>agents assigned (2 per service)</div><div><b>${fm(c.n2)}</b>supervisors assigned (1 per service)</div></div><div class="note red">⚠️ Every aisle chair service needs <b>2 agents + 1 supervisor</b>.<br>WCHC: pax comes <u>off</u> the aircraft. PREBRDAC: pax goes <u>onto</u> the aircraft.<br>Time = real duration × 3 people (2 agents + 1 supervisor). Average <b>${av(d.g2[3]/3,d.g2[2])} min</b> per service.</div>`,c.m2);
+const k=["B","C","E"],cr=k.map((x,i)=>`<tr><td>Cnx to ${x}</td><td class="r">${fm(d.cnx[i])}</td><td class="r">${pc(d.cnx[i],N)}</td><td class="r">${av(d.cnx[i+3],d.cnx[i])}</td><td class="r">${fm(d.cnx[i+3])}</td></tr>`).join("");
+h+=card("#0f8a7a","#e0f5f1","Group 3 · Connections",c.nc,pc(c.nc,N)+" of total · all services",`<table><thead><tr><th>Connection</th><th>Count</th><th>% total</th><th>Avg person-min</th><th>Total min</th></tr></thead><tbody>${cr}<tr class="sum"><td>Total</td><td class="r">${fm(c.nc)}</td><td class="r">${pc(c.nc,N)}</td><td class="r">${av(c.m3,c.nc)}</td><td class="r">${fm(c.m3)}</td></tr></tbody></table>`,c.m3);
+h+=card("#7a46c4","#efe7fa","Group 4 · UMNR",c.n4,pc(c.n4,N)+" of total · UMs done",`<p class="sm">Real durations: <b>${fm(d.g4[1])}</b> services, average <b>${av(d.g4[2],d.g4[1])} min</b> each.</p>`,c.m4);
+h+=card("#c27a00","#fdf1d8","Group 5 · Own-wheelchair services",c.n5,pc(c.n5,N)+" of total",`<div class="chips">${chip("WCOB",d.g5[0],"#c27a00")}${chip("WCMP",d.g5[1],"#c27a00")}${chip("WCBD",d.g5[2],"#c27a00")}</div><div class="note amber">⚠️ SAS must take the passenger's own wheelchair to the ramp.</div><p class="sm">Agent assists the pax (real durations): ${fm(d.g5[4])} min.<br>Supervisor handles the equipment: ${fm(c.n5)} × ${CFG.ownSup} min = ${fm(c.n5*CFG.ownSup)} min.</p>`,c.m5);
+return h}
+const foot=d=>`<div class="panel foot"><h2>Notes</h2><ul><li>Time = real "Service Duration (Minutes)" of each service. 0 min is counted as 5 min (${fm(d.q[1])} services). Blank duration = no service provided, not counted (${fm(d.q[0])} services).</li><li>Person-minutes = minutes × people working: 1 agent per service, aisle chair × 3 (2 agents + 1 supervisor), own-wheelchair supervisor 10 min each.</li><li>Connection destination = gate letter (B, C, E); no destination is put on E. A connection is timed in Group 3 only; the other groups count only their no-connection services.</li></ul></div>`;
+const SV=(a)=>`<svg viewBox="0 0 520 230" width="100%">${a}</svg>`;
+const ser=f=>MONTHS.map(m=>DATA[m]?f(calc(DATA[m]),DATA[m]):null);
+function bars(vals,col,f){const W=520,H=230,pl=10,pb=28,pt=24,n=vals.length,bw=(W-pl*2)/n,mx=Math.max(1,...vals.map(v=>v||0));let s="";
+vals.forEach((v,i)=>{const x=pl+i*bw+bw*.15,w=bw*.7;if(v==null)s+=`<rect x="${x}" y="${H-pb-3}" width="${w}" height="3" fill="#d9dee8"/>`;else{const h=v/mx*(H-pb-pt);s+=`<rect x="${x}" y="${H-pb-h}" width="${w}" height="${h}" rx="4" fill="${col}"/><text x="${x+w/2}" y="${H-pb-h-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">${f(v)}</text>`}
+s+=`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#556">${MONTHS[i]}</text>`});
+return SV(`<line x1="0" x2="${W}" y1="${H-pb}" y2="${H-pb}" stroke="#c9d1de"/>`+s)}
+function stack(S){const W=520,H=230,pl=10,pb=28,pt=24,n=MONTHS.length,bw=(W-pl*2)/n;const tots=MONTHS.map((m,i)=>DATA[m]?S.reduce((a,x)=>a+x.v[i],0):null),mx=Math.max(1,...tots.map(v=>v||0));let s="";
+MONTHS.forEach((m,i)=>{const x=pl+i*bw+bw*.15,w=bw*.7;let y=H-pb;if(tots[i]==null)s+=`<rect x="${x}" y="${H-pb-3}" width="${w}" height="3" fill="#d9dee8"/>`;else{S.forEach(z=>{const h=z.v[i]/mx*(H-pb-pt);y-=h;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${z.c}"/>`});s+=`<text x="${x+w/2}" y="${y-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#1b2430">${fm(tots[i])}</text>`}
+s+=`<text x="${pl+i*bw+bw/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="#556">${m}</text>`});
+return SV(`<line x1="0" x2="${W}" y1="${H-pb}" y2="${H-pb}" stroke="#c9d1de"/>`+s)+`<div class="leg">${S.map(z=>`<span><i style="background:${z.c}"></i>${z.n}</span>`).join("")}</div>`}
+function donut(items,c1,c2){const R=62,C=2*Math.PI*R,tot=items.reduce((a,x)=>a+x.v,0)||1;let off=0,s=`<svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="${R}" fill="none" stroke="#e6eaf1" stroke-width="26"/>`;
+items.forEach(x=>{const l=x.v/tot*C;s+=`<circle cx="80" cy="80" r="${R}" fill="none" stroke="${x.c}" stroke-width="26" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 80 80)"/>`;off+=l});
+s+=`<text x="80" y="80" text-anchor="middle" font-size="21" font-weight="700" fill="#1b2430">${c1}</text><text x="80" y="97" text-anchor="middle" font-size="11" fill="#667">${c2}</text></svg>`;
+return`<div class="dn">${s}<div class="dl">${items.map(x=>`<div><span class="dot" style="background:${x.c}"></span>${x.n}: <b>${(x.v/tot*100).toFixed(1)}%</b> (${hh(x.v)})</div>`).join("")}</div></div>`}
+function charts(have,c){const cx=i=>ser((q,d)=>d.cnx[i]).map(v=>v||0);
+const don=donut([{n:"Group 1 · Wheelchair, Preboard, Blind",c:"#1d6fd1",v:c.m1},{n:"Group 2 · Aisle chair",c:"#c8283d",v:c.m2},{n:"Group 3 · Connections",c:"#0f8a7a",v:c.m3},{n:"Group 4 · UMNR",c:"#7a46c4",v:c.m4},{n:"Group 5 · Own wheelchair",c:"#c27a00",v:c.m5}],hh(c.T),"person-hours");
+return`<div class="charts"><div class="cc wide"><h3>Where the time goes</h3><p>Share of all person-hours, ${have.length} month${have.length>1?"s":""}</p>${don}</div>
+<div class="cc"><h3>Services completed per month</h3><p>Groups 1 + 2 + 4 + 5</p>${bars(ser(x=>x.N),"#1d6fd1",fm)}</div>
+<div class="cc"><h3>Person-hours per month</h3><p>Time spent by everybody</p>${bars(ser(x=>x.T/60),"#0e2a4d",v=>fm(Math.round(v)))}</div>
+<div class="cc"><h3>Connections per month</h3><p>By destination: B 15 min · C 20 min · E 40 min</p>${stack([{n:"Cnx to B",c:"#8fd8cc",v:cx(0)},{n:"Cnx to C",c:"#2aa896",v:cx(1)},{n:"Cnx to E",c:"#0a4f47",v:cx(2)}])}</div>
+<div class="cc"><h3>Aisle chair services per month</h3><p>Each one needs 2 agents + 1 supervisor</p>${bars(ser(x=>x.n2),"#c8283d",fm)}</div>
+<div class="cc"><h3>UMs per month</h3><p>Unaccompanied minors done</p>${bars(ser(x=>x.n4),"#7a46c4",fm)}</div>
+<div class="cc"><h3>Own-wheelchair services per month</h3><p>WCOB + WCMP + WCBD</p>${bars(ser(x=>x.n5),"#c27a00",fm)}</div></div>`}
+function show(m){document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+let h,d,lab;const have=MONTHS.filter(x=>DATA[x]);
+if(m==="TOTAL"){d=sumM(have);lab=have.length?have[0]+(have.length>1?"–"+have[have.length-1]:"")+" total":"total";
+const mr=have.map(x=>{const c=calc(DATA[x]);return`<tr><td>${FULL[x]}</td><td class="r">${fm(c.N)}</td><td class="r">${fm(c.nc)}</td><td class="r">${fm(c.n2)}</td><td class="r">${fm(c.n4)}</td><td class="r">${fm(c.T)}</td><td class="r">${hh(c.T)}</td></tr>`}).join("");
+h=charts(have,calc(d))+`<div class="panel"><h2>Month by month</h2><table><thead><tr><th>Month</th><th>Services</th><th>Connections</th><th>Aisle chair</th><th>UMs</th><th>Person-min</th><th>Hours</th></tr></thead><tbody>${mr}</tbody></table></div>`+view(d,lab)}
+else if(!DATA[m]){h=`<div class="panel empty">No data for ${FULL[m]} yet.</div>`;d=null}
+else{d=DATA[m];lab=FULL[m];h=view(d,lab)}
+const c=d?calc(d):{N:0,T:0,nc:0};
+document.getElementById("top").innerHTML=`<div><b>${fm(c.N)}</b>services completed</div><div><b>${fm(c.nc)}</b>connections</div><div><b>${fm(c.T)} min</b>total time</div><div><b>${hh(c.T)}</b>person-hours</div>`;
+document.getElementById("main").innerHTML=h+(d?foot(d):"")}
+const tb=document.getElementById("tabs");
+MONTHS.forEach(m=>{const b=document.createElement("button");b.textContent=m;b.dataset.m=m;if(!DATA[m])b.className="off";b.onclick=()=>show(m);tb.appendChild(b)});
+const t=document.createElement("button");t.textContent="Total (all months)";t.dataset.m="TOTAL";t.className="tot";t.onclick=()=>show("TOTAL");tb.appendChild(t);
+show(MONTHS.filter(x=>DATA[x]).pop()||"Jan");
+</script></body></html>
